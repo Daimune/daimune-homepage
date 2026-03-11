@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>だいむねのホームページ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Noto Sans JP", sans-serif;
+        color: #f5f7fb;
+        background:
+          radial-gradient(circle at top right, rgba(115, 103, 240, 0.35), transparent 30%),
+          radial-gradient(circle at bottom left, rgba(0, 209, 255, 0.22), transparent 28%),
+          linear-gradient(135deg, #0f1021, #171a35 40%, #0c1220 100%);
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        backdrop-filter: blur(14px);
+        background: rgba(12, 14, 30, 0.72);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .header-inner {
+        min-height: 74px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .logo {
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+      }
+
+      .logo span {
+        color: #7c8cff;
+      }
+
+      nav {
+        display: flex;
+        gap: 24px;
+        align-items: center;
+      }
+
+      nav a {
+        color: rgba(255, 255, 255, 0.86);
+        font-size: 14px;
+        transition: 0.25s;
+      }
+
+      nav a:hover {
+        color: #ffffff;
+      }
+
+      .nav-btn {
+        padding: 12px 18px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #6f7cff, #46d5ff);
+        color: white;
+        font-weight: 700;
+        box-shadow: 0 10px 30px rgba(70, 213, 255, 0.2);
+      }
+
+      .hero {
+        padding: 88px 0 52px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 40px;
+        align-items: center;
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        color: #cfd7ff;
+        font-size: 13px;
+        margin-bottom: 18px;
+      }
+
+      .hero h1 {
+        font-size: clamp(36px, 6vw, 68px);
+        line-height: 1.1;
+        margin: 0 0 18px;
+        font-weight: 800;
+      }
+
+      .hero h1 span {
+        background: linear-gradient(135deg, #90a0ff, #67e1ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .hero p {
+        color: #d7def6;
+        font-size: 16px;
+        line-height: 1.95;
+        margin: 0 0 28px;
+        max-width: 640px;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-bottom: 28px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 14px 22px;
+        border-radius: 999px;
+        font-weight: 700;
+        transition: transform 0.25s, opacity 0.25s;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+        opacity: 0.95;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #6f7cff, #46d5ff);
+        color: white;
+      }
+
+      .btn-secondary {
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.05);
+        color: #eef2ff;
+      }
+
+      .hero-note {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .chip {
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        color: #d5dcff;
+        font-size: 13px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .hero-card {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.04));
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 28px;
+        padding: 28px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+      }
+
+      .profile-visual {
+        height: 420px;
+        border-radius: 22px;
+        background:
+          linear-gradient(rgba(10, 13, 28, 0.2), rgba(10, 13, 28, 0.4)),
+          url('https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1000&q=80') center/cover;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .profile-badge {
+        position: absolute;
+        left: 18px;
+        bottom: 18px;
+        right: 18px;
+        padding: 16px 18px;
+        border-radius: 18px;
+        background: rgba(7, 10, 24, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .profile-badge strong {
+        display: block;
+        font-size: 22px;
+        margin-bottom: 6px;
+      }
+
+      .profile-badge p {
+        margin: 0;
+        color: #cdd7f6;
+        line-height: 1.8;
+        font-size: 14px;
+      }
+
+      section {
+        padding: 36px 0 84px;
+      }
+
+      .section-title {
+        margin-bottom: 24px;
+      }
+
+      .section-title .mini {
+        color: #8fa0ff;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+        display: inline-block;
+      }
+
+      .section-title h2 {
+        margin: 0;
+        font-size: clamp(28px, 4vw, 42px);
+      }
+
+      .section-title p {
+        margin: 12px 0 0;
+        color: #cbd4f3;
+        line-height: 1.9;
+        max-width: 720px;
+      }
+
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 24px;
+        padding: 26px;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+      }
+
+      .card h3 {
+        margin-top: 0;
+        margin-bottom: 14px;
+        font-size: 22px;
+      }
+
+      .card p {
+        margin: 0;
+        color: #d1d9f5;
+        line-height: 1.9;
+        font-size: 14px;
+      }
+
+      .works-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px;
+      }
+
+      .work {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 26px;
+        overflow: hidden;
+      }
+
+      .work-thumb {
+        height: 220px;
+        background-size: cover;
+        background-position: center;
+      }
+
+      .work-body {
+        padding: 22px;
+      }
+
+      .work-body h3 {
+        margin: 0 0 10px;
+        font-size: 22px;
+      }
+
+      .work-body p {
+        margin: 0 0 16px;
+        color: #d5ddf9;
+        line-height: 1.9;
+        font-size: 14px;
+      }
+
+      .work-tag-wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .work-tag {
+        font-size: 12px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        color: #dce4ff;
+      }
+
+      .contact-box {
+        background: linear-gradient(135deg, rgba(111, 124, 255, 0.18), rgba(70, 213, 255, 0.12));
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 30px;
+        padding: 34px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .contact-box p {
+        margin: 10px 0 0;
+        color: #dce4ff;
+        line-height: 1.9;
+      }
+
+      footer {
+        padding: 28px 0 40px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        color: #b8c3ea;
+        font-size: 14px;
+      }
+
+      @media (max-width: 960px) {
+        .hero-grid,
+        .card-grid,
+        .works-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero {
+          padding-top: 64px;
+        }
+
+        .contact-box {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+
+      @media (max-width: 720px) {
+        nav {
+          display: none;
+        }
+
+        .hero-card {
+          padding: 18px;
+        }
+
+        .profile-visual {
+          height: 320px;
+        }
+
+        .card,
+        .work-body,
+        .contact-box {
+          padding: 20px;
+        }
+
+        .btn {
+          width: 100%;
+        }
+
+        .footer-inner {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container header-inner">
+        <a href="#top" class="logo">だい<span>むね</span></a>
+        <nav>
+          <a href="#about">About</a>
+          <a href="#works">Works</a>
+          <a href="#activity">Activity</a>
+          <a href="#contact" class="nav-btn">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="top">
+        <div class="container hero-grid">
+          <div>
+            <div class="tag">配信 × 企画 × クリエイティブ</div>
+            <h1>
+              だいむねの<br />
+              <span>ホームページ</span>
+            </h1>
+            <p>
+              ゲーム配信、企画、コミュニティづくりを中心に活動する「だいむね」の公式サイトです。
+              見に来てくれた人が、活動内容や雰囲気をすぐに感じ取れるような、シンプルで親しみやすいページにしました。
+            </p>
+            <div class="hero-actions">
+              <a href="#works" class="btn btn-primary">活動を見る</a>
+              <a href="#contact" class="btn btn-secondary">お問い合わせ</a>
+            </div>
+            <div class="hero-note">
+              <div class="chip">ゲーム配信</div>
+              <div class="chip">スマブラ</div>
+              <div class="chip">企画・コミュニティ運営</div>
+            </div>
+          </div>
+
+          <div class="hero-card">
+            <div class="profile-visual">
+              <div class="profile-badge">
+                <strong>DAIMUNE</strong>
+                <p>
+                  楽しさと親しみやすさを大事にしながら、
+                  自分らしい発信を続けるクリエイター。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="container">
+          <div class="section-title">
+            <span class="mini">About</span>
+            <h2>だいむねについて</h2>
+            <p>
+              視聴者との距離感を大切にしながら、配信・発信・企画づくりに取り組んでいます。
+              見る人が気軽に楽しめて、また来たくなる空気感を目指しています。
+            </p>
+          </div>
+
+          <div class="card-grid">
+            <div class="card">
+              <h3>配信スタイル</h3>
+              <p>
+                リアルタイムの反応を大事にした、会話しやすい配信スタイル。
+                初見の人でも入りやすい、やわらかい雰囲気を意識しています。
+              </p>
+            </div>
+            <div class="card">
+              <h3>得意ジャンル</h3>
+              <p>
+                スマブラをはじめとしたゲーム配信や、視聴者参加型の企画が中心。
+                継続して見たくなるコンテンツ作りを重視しています。
+              </p>
+            </div>
+            <div class="card">
+              <h3>目指すもの</h3>
+              <p>
+                ただ配信するだけでなく、「だいむねらしさ」が伝わるブランドづくりを進め、
+                長く応援される存在を目指しています。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="works">
+        <div class="container">
+          <div class="section-title">
+            <span class="mini">Works</span>
+            <h2>活動内容</h2>
+            <p>
+              現在の主な活動を、見やすくまとめています。
+              ここは今後、YouTube・配信アーカイブ・実績紹介などに置き換えていけます。
+            </p>
+          </div>
+
+          <div class="works-grid">
+            <article class="work">
+              <div
+                class="work-thumb"
+                style="background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80');"
+              ></div>
+              <div class="work-body">
+                <h3>ゲーム配信</h3>
+                <p>
+                  トークとプレイのバランスを大事にしたライブ配信。
+                  視聴者との掛け合いを楽しみながら、継続して見てもらえる配信を目指しています。
+                </p>
+                <div class="work-tag-wrap">
+                  <span class="work-tag">Live</span>
+                  <span class="work-tag">Streaming</span>
+                  <span class="work-tag">Community</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="work">
+              <div
+                class="work-thumb"
+                style="background-image: url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80');"
+              ></div>
+              <div class="work-body">
+                <h3>企画・発信</h3>
+                <p>
+                  配信だけでなく、SNSやコミュニティ導線も含めて、
+                  「見つけてもらう・覚えてもらう」ための発信設計を意識しています。
+                </p>
+                <div class="work-tag-wrap">
+                  <span class="work-tag">Branding</span>
+                  <span class="work-tag">SNS</span>
+                  <span class="work-tag">Planning</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="activity">
+        <div class="container">
+          <div class="section-title">
+            <span class="mini">Activity</span>
+            <h2>こんな使い方ができます</h2>
+            <p>
+              このホームページは、プロフィールサイトとしてだけでなく、
+              仕事用の窓口やファン向けの導線ページとしても活用できます。
+            </p>
+          </div>
+
+          <div class="card-grid">
+            <div class="card">
+              <h3>YouTube導線</h3>
+              <p>
+                チャンネル登録への導線、人気動画の掲載、配信スケジュールの案内などを追加できます。
+              </p>
+            </div>
+            <div class="card">
+              <h3>SNSまとめ</h3>
+              <p>
+                X、Instagram、Discordなどのリンクをまとめて、訪問者が迷わない構成にできます。
+              </p>
+            </div>
+            <div class="card">
+              <h3>案件・連絡窓口</h3>
+              <p>
+                企業案件やコラボ依頼向けに、問い合わせ導線をわかりやすく設置できます。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="container">
+          <div class="contact-box">
+            <div>
+              <div class="section-title" style="margin-bottom: 0;">
+                <span class="mini">Contact</span>
+                <h2>お問い合わせ</h2>
+                <p>
+                  コラボ・制作依頼・ご相談などは、SNSのDMまたはメールでご連絡ください。
+                  ここは実際の連絡先に差し替えるだけで、そのまま使えます。
+                </p>
+              </div>
+            </div>
+            <div>
+              <a href="mailto:example@example.com" class="btn btn-primary">メールで連絡する</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <div>© 2026 だいむね</div>
+        <div>だいむねのホームページ / Official Website</div>
+      </div>
+    </footer>
+  </body>
+</html>
